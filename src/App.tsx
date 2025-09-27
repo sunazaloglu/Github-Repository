@@ -1,4 +1,4 @@
-import { Container } from "react-bootstrap";
+import { Container, Spinner } from "react-bootstrap";
 import SearchBar from "./components/SearchBar";
 import { useEffect, useRef, useState } from "react";
 import type { RepoProps } from "./components/RepoItem";
@@ -20,7 +20,13 @@ function App() {
       );
       const data = await response.json();
       console.log(data);
-    } catch (error) {}
+      setRepos(data);
+      setHasMore(data.length === 6);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -29,9 +35,18 @@ function App() {
 
   return (
     <>
-      <Container>
-        <h1>Github Repo Explorer</h1>
-        <SearchBar onSearch={setUserName} />
+      <Container className="d-flex flex-column align-items-center mt-5">
+        <h1 className="mb-4">Github Repo Explorer</h1>
+        <div className="w-50">
+          <SearchBar onSearch={setUserName} />
+          {loading && (
+            <div className="d-flex justify-content-center mt-3">
+              <Spinner animation="border" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </Spinner>
+            </div>
+          )}
+        </div>
       </Container>
     </>
   );

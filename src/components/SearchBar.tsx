@@ -76,46 +76,43 @@ function SearchBar({ onSearch }: SearchBarProps) {
     onSearch(username);
   };
   return (
-    <Form onSubmit={handleSubmit}>
-      <Row>
-        <Col>
-          <Dropdown show={shopDropDown}>
-            <Form.Control
-              type="text"
-              placeholder="Enter Github repository..."
-              autoComplete="off"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
+    <Form onSubmit={handleSubmit} className="d-flex flex-column align-items-center">
+      <div className="d-flex gap-2 mb-2">
+        <Dropdown show={shopDropDown}>
+          <Form.Control
+            type="text"
+            placeholder="Enter Github repository..."
+            autoComplete="off"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            style={{ minWidth: '300px' }}
+          />
+          <DropdownMenu className="w-100">
+            {suggestions.map((suggestion) => (
+              <DropdownItem
+                key={suggestion}
+                onClick={() => handleSelect(suggestion)}
+              >
+                {suggestion}
+              </DropdownItem>
+            ))}
+          </DropdownMenu>
+        </Dropdown>
+        {loading ? (
+          <Button variant="primary" disabled>
+            <Spinner
+              as="span"
+              animation="border"
+              size="sm"
+              role="status"
+              aria-hidden="true"
             />
-            <DropdownMenu className="w-100">
-              {suggestions.map((suggestion) => (
-                <DropdownItem
-                  key={suggestion}
-                  onClick={() => handleSelect(suggestion)}
-                >
-                  {suggestion}
-                </DropdownItem>
-              ))}
-            </DropdownMenu>
-          </Dropdown>
-        </Col>
-        <Col>
-          {loading ? (
-            <Button variant="primary" disabled>
-              <Spinner
-                as="span"
-                animation="border"
-                size="sm"
-                role="status"
-                aria-hidden="true"
-              />
-              <span className="visually-hidden">Loading...</span>
-            </Button>
-          ) : (
-            <Button type="submit">Search</Button>
-          )}
-        </Col>
-      </Row>
+            <span className="visually-hidden">Loading...</span>
+          </Button>
+        ) : (
+          <Button type="submit">Search</Button>
+        )}
+      </div>
     </Form>
   );
 }
