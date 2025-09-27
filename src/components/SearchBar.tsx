@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { Button, Col, Dropdown, DropdownMenu, Form, Row, Spinner } from "react-bootstrap";
+import {
+  Button,
+  Col,
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  Form,
+  Row,
+  Spinner,
+} from "react-bootstrap";
 
 interface SearchBarProps {
   onSearch: (username: string) => void;
@@ -37,7 +46,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
           const users = data.items.map((user) => user.login);
           setSuggestions(users);
           setShowDropDown(users.length > 0);
-          console.log(users)
+          console.log(users);
         }
       } catch (error) {
         console.error("Error", error);
@@ -58,7 +67,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
       onSearch(input.trim());
       setSuggestions([]);
       setShowDropDown(false);
-      }
+    }
   };
 
   const handleSelect = (username: string) => {
@@ -71,7 +80,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
     <Form onSubmit={handleSubmit}>
       <Row>
         <Col>
-          <Dropdown>
+          <Dropdown show={shopDropDown}>
             <Form.Control
               type="text"
               placeholder="Enter Github repository..."
@@ -79,12 +88,17 @@ function SearchBar({ onSearch }: SearchBarProps) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
+            <DropdownMenu className="w-100">
+              {suggestions.map((suggestion) => (
+                <DropdownItem
+                  key={suggestion}
+                  onClick={() => handleSelect(suggestion)}
+                >
+                  {suggestion}
+                </DropdownItem>
+              ))}
+            </DropdownMenu>
           </Dropdown>
-          <DropdownMenu>
-            {/* {suggestions.map((suggestion) => (
-
-            ))} */}
-          </DropdownMenu>
         </Col>
         <Col>
           {loading ? (
