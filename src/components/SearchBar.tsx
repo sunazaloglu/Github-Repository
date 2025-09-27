@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import {
   Button,
-  Col,
   Dropdown,
   DropdownItem,
   DropdownMenu,
   Form,
-  Row,
   Spinner,
 } from "react-bootstrap";
 
@@ -76,7 +74,10 @@ function SearchBar({ onSearch }: SearchBarProps) {
     onSearch(username);
   };
   return (
-    <Form onSubmit={handleSubmit} className="d-flex flex-column align-items-center">
+    <Form
+      onSubmit={handleSubmit}
+      className="d-flex flex-column align-items-center"
+    >
       <div className="d-flex gap-2 mb-2">
         <Dropdown show={shopDropDown}>
           <Form.Control
@@ -85,7 +86,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
             autoComplete="off"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            style={{ minWidth: '300px' }}
+            style={{ minWidth: "300px" }}
           />
           <DropdownMenu className="w-100">
             {suggestions.map((suggestion) => (
