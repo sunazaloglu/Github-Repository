@@ -41,12 +41,10 @@ function SearchBar({ onSearch }: SearchBarProps) {
           { signal: controller.signal }
         );
         const data = await response.json();
-        console.log(data);
         if (data.items) {
           const users = data.items.map((user: { login: string }) => user.login);
           setSuggestions(users);
           setShowDropDown(users.length > 0);
-          console.log(users);
         }
       } catch (error) {
         console.error("Error", error);
@@ -63,7 +61,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
   }, [input]);
 
   const handleSubmit = () => {
-    if (input.trim) {
+    if (input.trim()) {
       onSearch(input.trim());
       setSuggestions([]);
       setShowDropDown(false);
