@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import {
   Button,
+  Col,
   Dropdown,
   DropdownItem,
   DropdownMenu,
   Form,
+  Row,
   Spinner,
 } from "react-bootstrap";
 
@@ -74,46 +76,46 @@ function SearchBar({ onSearch }: SearchBarProps) {
     onSearch(username);
   };
   return (
-    <Form
-      onSubmit={handleSubmit}
-      className="d-flex flex-column align-items-center"
-    >
-      <div className="d-flex gap-2 mb-2">
-        <Dropdown show={shopDropDown}>
-          <Form.Control
-            type="text"
-            placeholder="Enter Github repository..."
-            autoComplete="off"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            style={{ minWidth: "300px" }}
-          />
-          <DropdownMenu className="w-100">
-            {suggestions.map((suggestion) => (
-              <DropdownItem
-                key={suggestion}
-                onClick={() => handleSelect(suggestion)}
-              >
-                {suggestion}
-              </DropdownItem>
-            ))}
-          </DropdownMenu>
-        </Dropdown>
-        {loading ? (
-          <Button variant="primary" disabled>
-            <Spinner
-              as="span"
-              animation="border"
-              size="sm"
-              role="status"
-              aria-hidden="true"
+    <Form onSubmit={handleSubmit} className="d-flex justify-content-center">
+      <Row className="w-100">
+        <Col>
+          <Dropdown show={shopDropDown}>
+            <Form.Control
+              type="text"
+              placeholder="Enter Github repository..."
+              autoComplete="off"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
             />
-            <span className="visually-hidden">Loading...</span>
-          </Button>
-        ) : (
-          <Button type="submit">Search</Button>
-        )}
-      </div>
+            <DropdownMenu className="w-100">
+              {suggestions.map((suggestion) => (
+                <DropdownItem
+                  key={suggestion}
+                  onClick={() => handleSelect(suggestion)}
+                >
+                  {suggestion}
+                </DropdownItem>
+              ))}
+            </DropdownMenu>
+          </Dropdown>
+        </Col>
+        <Col xs="auto">
+          {loading ? (
+            <Button variant="primary" disabled>
+              <Spinner
+                as="span"
+                animation="border"
+                size="sm"
+                role="status"
+                aria-hidden="true"
+              />
+              <span className="visually-hidden">Loading...</span>
+            </Button>
+          ) : (
+            <Button type="submit">Search</Button>
+          )}
+        </Col>
+      </Row>
     </Form>
   );
 }

@@ -1,7 +1,8 @@
-import { Container, Spinner } from "react-bootstrap";
+import { Alert, Container, Spinner } from "react-bootstrap";
 import SearchBar from "./components/SearchBar";
 import { useEffect, useRef, useState } from "react";
 import type { RepoProps } from "./components/RepoItem";
+import RepoList from "./components/RepoList";
 
 function App() {
   const [username, setUserName] = useState("facebook");
@@ -46,6 +47,8 @@ function App() {
               </Spinner>
             </div>
           )}
+          {error && <Alert variant="danger">{error}</Alert>}
+          {!loading && !error && <div className="mt-4"><RepoList repos={repos} /></div>}
         </div>
       </Container>
     </>

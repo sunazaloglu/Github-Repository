@@ -8,8 +8,12 @@ export interface RepoProps {
 function RepoItem({ repo }: { repo: RepoProps }) {
   return (
     <div>
-      <a href={repo.html_url} target="_blank" rel="norefferer"></a>
-      <p>{repo.description || "Dont have a description"}</p>
+      <h5 className="card-title mb-3">
+        <a href={repo.html_url} target="_blank" rel="noreferrer" className="text-decoration-none">
+          {repo.name}
+        </a>
+      </h5>
+      <p className="card-text">{repo.description || "Don't have a description"}</p>
     </div>
   );
 }
