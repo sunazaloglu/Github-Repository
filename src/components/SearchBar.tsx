@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+import { Button, Col, Dropdown, DropdownMenu, Form, Row, Spinner } from "react-bootstrap";
+
+interface SearchBarProps {
+  onSearch: (username: string) => void;
+}
+function SearchBar({ onSearch }: SearchBarProps) {
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [shopDropDown, setShowDropDown] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (input.length < 3) {
+      setSuggestions([]);
+      setShowDropDown(false);
+      return;
+    }
+
+    //  abortcontroller bu sinyali iptal et ki birden fazla istek atmasin
+    // kullanici hizli hizli yazarsa her yazdiginda fetch istegi aticak
+    //  ust uste birikirse sikinti olucak o yuzden bir cleanup yazicaz
+    // controller bortu cagiricaz o da bir onceki fetch istegini iptal edicek.
+    // burdaki signal de onu iptal edilebilir olmasini sagliyor.
+    const controller = new AbortController();
+
+    const fetchSuggestions = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          `https://api.github.com/search/users?q=${input}&per_page=5`,
+          { signal: controller.signal }
+        );
+        const data = await response.json();
+        console.log(data);
+        if (data.items) {
+          const users = data.items.map((user) => user.login);
+          setSuggestions(users);
+          setShowDropDown(users.length > 0);
+          console.log(users)
+        }
+      } catch (error) {
+        console.error("Error", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    const timeout = setTimeout(fetchSuggestions, 500);
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [input]);
+
+  const handleSubmit = () => {
+    if (input.trim) {
+      onSearch(input.trim());
+      setSuggestions([]);
+      setShowDropDown(false);
+      
+    }
+  };
+  return (
+    <Form onSubmit={handleSubmit}>
+      <Row>
+        <Col>
+          <Dropdown>
+            <Form.Control
+              type="text"
+              placeholder="Enter Github repository..."
+              autoComplete="off"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+          </Dropdown>
+          <DropdownMenu>
+            {/* {suggestions.map((suggestion) => (
+
+            ))} */}
+          </DropdownMenu>
+        </Col>
+        <Col>
+          {loading ? (
+            <Button variant="primary" disabled>
+              <Spinner
+                as="span"
+                animation="border"
+                size="sm"
+                role="status"
+                aria-hidden="true"
+              />
+              <span className="visually-hidden">Loading...</span>
+            </Button>
+          ) : (
+            <Button type="submit">Search</Button>
+          )}
+        </Col>
+      </Row>
+    </Form>
+  );
+}
+
+export default SearchBar;
