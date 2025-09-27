@@ -58,8 +58,14 @@ function SearchBar({ onSearch }: SearchBarProps) {
       onSearch(input.trim());
       setSuggestions([]);
       setShowDropDown(false);
-      
-    }
+      }
+  };
+
+  const handleSelect = (username: string) => {
+    setInput(username);
+    setSuggestions([]);
+    setShowDropDown(false);
+    onSearch(username);
   };
   return (
     <Form onSubmit={handleSubmit}>
