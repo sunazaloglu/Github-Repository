@@ -43,7 +43,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
         const data = await response.json();
         console.log(data);
         if (data.items) {
-          const users = data.items.map((user) => user.login);
+          const users = data.items.map((user: { login: string }) => user.login);
           setSuggestions(users);
           setShowDropDown(users.length > 0);
           console.log(users);
