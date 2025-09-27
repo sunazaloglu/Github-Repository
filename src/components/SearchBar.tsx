@@ -60,7 +60,8 @@ function SearchBar({ onSearch }: SearchBarProps) {
     };
   }, [input]);
 
-  const handleSubmit = () => {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
     if (input.trim()) {
       onSearch(input.trim());
       setSuggestions([]);
