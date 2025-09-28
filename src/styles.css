@@ -8,6 +8,17 @@
   border-color: #5a32a3 !important;
 }
 
+.btn {
+  background-color: #6f42c1 !important;
+  border-color: #6f42c1 !important;
+  color: white !important;
+}
+
+.btn:hover {
+  background-color: #5a32a3 !important;
+  border-color: #5a32a3 !important;
+}
+
 a {
   color: #6f42c1 !important;
 }
