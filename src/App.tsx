@@ -40,6 +40,18 @@ function App() {
     fetchRepos();
   }, [username]);
 
+  const handlePrev = () => {
+    if (pageRef.current > 1) {
+      pageRef.current -= 1;
+      fetchRepos();
+    }
+  };
+
+  const handleNext = () => {
+    pageRef.current += 1;
+    fetchRepos();
+  };
+
   return (
     <>
       <Container className="d-flex flex-column align-items-center mt-5">
@@ -60,10 +72,16 @@ function App() {
             </div>
           )}
           {!loading && repos.length > 0 && (
-            <ButtonGroup>
-              <Button>Last</Button>
-              <Button>Next</Button>
-            </ButtonGroup>
+            <div className="d-flex justify-content-center mt-4">
+              <ButtonGroup>
+                <Button onClick={handlePrev} disabled={pageRef.current === 1}>
+                  Last
+                </Button>
+                <Button onClick={handleNext} disabled={!hasMore}>
+                  Next
+                </Button>
+              </ButtonGroup>
+            </div>
           )}
         </div>
       </Container>
