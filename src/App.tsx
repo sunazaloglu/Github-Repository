@@ -1,4 +1,10 @@
-import { Alert, Container, Spinner } from "react-bootstrap";
+import {
+  Alert,
+  Button,
+  ButtonGroup,
+  Container,
+  Spinner,
+} from "react-bootstrap";
 import SearchBar from "./components/SearchBar";
 import { useEffect, useRef, useState } from "react";
 import type { RepoProps } from "./components/RepoItem";
@@ -48,7 +54,17 @@ function App() {
             </div>
           )}
           {error && <Alert variant="danger">{error}</Alert>}
-          {!loading && !error && <div className="mt-4"><RepoList repos={repos} /></div>}
+          {!loading && !error && (
+            <div className="mt-4">
+              <RepoList repos={repos} />
+            </div>
+          )}
+          {!loading && repos.length > 0 && (
+            <ButtonGroup>
+              <Button>Last</Button>
+              <Button>Next</Button>
+            </ButtonGroup>
+          )}
         </div>
       </Container>
     </>
