@@ -147,34 +147,34 @@ a:hover {
   .app-header {
     padding: 0.75rem 0;
   }
-  
+
   .app-header h1 {
     font-size: 1.1rem;
   }
-  
+
   .app-content {
     max-width: 100%;
     padding: 0 1rem;
   }
-  
+
   .card-elevate {
     margin-bottom: 1rem;
   }
-  
+
   .d-flex.gap-2 {
     flex-direction: column;
     gap: 0.5rem !important;
   }
-  
+
   .d-flex.gap-2 > * {
     width: 100%;
   }
-  
+
   .btn-group.gap-2 {
     flex-direction: column;
     gap: 0.5rem !important;
   }
-  
+
   .btn-group.gap-2 .btn {
     width: 100%;
   }
@@ -186,19 +186,19 @@ a:hover {
     gap: 0.5rem;
     text-align: center;
   }
-  
+
   .app-header h1 {
     font-size: 1rem;
   }
-  
+
   .card-elevate {
     padding: 1rem !important;
   }
-  
+
   .d-flex.flex-wrap.gap-3 {
     gap: 0.75rem !important;
   }
-  
+
   .d-flex.flex-wrap.gap-3 > * {
     font-size: 0.8rem;
   }

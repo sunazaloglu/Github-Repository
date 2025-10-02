@@ -7,27 +7,27 @@ export function SearchHistoryProvider({ children }: { children: ReactNode }) {
 
   // Load history from localStorage on mount
   useEffect(() => {
-    const savedHistory = localStorage.getItem('github-search-history');
+    const savedHistory = localStorage.getItem("github-search-history");
     if (savedHistory) {
       try {
         setHistory(JSON.parse(savedHistory));
       } catch (error) {
-        console.error('Failed to parse search history:', error);
+        console.error("Failed to parse search history:", error);
       }
     }
   }, []);
 
   // Save history to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem('github-search-history', JSON.stringify(history));
+    localStorage.setItem("github-search-history", JSON.stringify(history));
   }, [history]);
 
   const addToHistory = useCallback((username: string) => {
     if (!username || !username.trim()) return; // Don't add empty usernames
-    
-    setHistory(prev => {
+
+    setHistory((prev) => {
       // Remove if already exists and add to beginning
-      const filtered = prev.filter(item => item !== username);
+      const filtered = prev.filter((item) => item !== username);
       return [username, ...filtered].slice(0, 10); // Keep only last 10 searches
     });
   }, []);
@@ -37,7 +37,7 @@ export function SearchHistoryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const removeFromHistory = useCallback((username: string) => {
-    setHistory(prev => prev.filter(item => item !== username));
+    setHistory((prev) => prev.filter((item) => item !== username));
   }, []);
 
   const value: SearchHistoryContextType = {

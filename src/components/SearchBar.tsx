@@ -39,17 +39,17 @@ function SearchBar({ onSearch }: SearchBarProps) {
     const fetchSuggestions = async () => {
       try {
         setLoading(true);
-        
+
         const cacheKey = `suggestions-${input}`;
         const cachedSuggestions = cache.get<string[]>(cacheKey);
-        
+
         if (cachedSuggestions) {
           setSuggestions(cachedSuggestions);
           setShowDropDown(cachedSuggestions.length > 0 && isFocused);
           setLoading(false);
           return;
         }
-        
+
         const response = await fetch(
           `https://api.github.com/search/users?q=${input}&per_page=5`,
           { signal: controller.signal }
@@ -59,14 +59,14 @@ function SearchBar({ onSearch }: SearchBarProps) {
           const users = data.items.map((user: { login: string }) => user.login);
           setSuggestions(users);
           setShowDropDown(users.length > 0 && isFocused);
- // Reset selection when new suggestions arrive
-          
+          // Reset selection when new suggestions arrive
+
           // Cache suggestions for 2 minutes
           cache.set(cacheKey, users, 2 * 60 * 1000);
         }
       } catch (error) {
         // Ignore AbortError - it's expected when component unmounts or new request starts
-        if (error instanceof Error && error.name !== 'AbortError') {
+        if (error instanceof Error && error.name !== "AbortError") {
           console.error("Error", error);
         }
       } finally {
@@ -105,10 +105,17 @@ function SearchBar({ onSearch }: SearchBarProps) {
   };
 
   return (
-    <Form onSubmit={handleSubmit} className="d-flex justify-content-center" noValidate>
+    <Form
+      onSubmit={handleSubmit}
+      className="d-flex justify-content-center"
+      noValidate
+    >
       <Row className="w-100 g-2">
         <Col>
-          <Dropdown show={shopDropDown} onToggle={(isOpen) => setShowDropDown(isOpen)}>
+          <Dropdown
+            show={shopDropDown}
+            onToggle={(isOpen) => setShowDropDown(isOpen)}
+          >
             <Form.Control
               type="text"
               placeholder="Search GitHub users..."

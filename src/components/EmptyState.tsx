@@ -17,10 +17,10 @@ function EmptyState({ username }: EmptyStateProps) {
           strokeWidth="1"
           className="text-muted"
         >
-          <path d="M9 12l2 2 4-4"/>
-          <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z"/>
-          <path d="M3 8h18"/>
-          <path d="M3 12h18"/>
+          <path d="M9 12l2 2 4-4" />
+          <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z" />
+          <path d="M3 8h18" />
+          <path d="M3 12h18" />
         </svg>
       </div>
       <h4 className="text-muted mb-3">No repositories found</h4>
