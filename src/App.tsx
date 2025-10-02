@@ -6,7 +6,7 @@ import {
   Spinner,
 } from "react-bootstrap";
 import SearchBar from "./components/SearchBar";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import type { RepoProps } from "./components/RepoItem";
 import RepoList from "./components/RepoList";
 import ThemeToggle from "./components/ThemeToggle";
@@ -19,7 +19,7 @@ function App() {
   const [hasMore, setHasMore] = useState(false);
   const pageRef = useRef(1);
 
-  const fetchRepos = async () => {
+  const fetchRepos = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -30,16 +30,17 @@ function App() {
       console.log(data);
       setRepos(data);
       setHasMore(data.length === 6);
-    } catch (error) {
-      setError(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Unknown error";
+      setError(message);
     } finally {
       setLoading(false);
     }
-  };
+  }, [username]);
 
   useEffect(() => {
     fetchRepos();
-  }, [username]);
+  }, [fetchRepos]);
 
   const handlePrev = () => {
     if (pageRef.current > 1) {
