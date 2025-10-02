@@ -80,7 +80,7 @@ function App() {
           )}
           {!loading && repos.length > 0 && (
             <div className="d-flex justify-content-center mt-4">
-              <ButtonGroup>
+              <ButtonGroup className="gap-2">
                 <Button onClick={handlePrev} disabled={pageRef.current === 1}>
                   Last
                 </Button>
