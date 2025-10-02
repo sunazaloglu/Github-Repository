@@ -9,6 +9,7 @@ import SearchBar from "./components/SearchBar";
 import { useEffect, useRef, useState } from "react";
 import type { RepoProps } from "./components/RepoItem";
 import RepoList from "./components/RepoList";
+import ThemeToggle from "./components/ThemeToggle";
 
 function App() {
   const [username, setUserName] = useState("facebook");
@@ -56,6 +57,7 @@ function App() {
     <>
       <Container className="d-flex flex-column align-items-center mt-5">
         <h1 className="mb-4">Github Repo Explorer</h1>
+        <ThemeToggle />
         <div className="w-50">
           <SearchBar onSearch={setUserName} />
           {loading && (
