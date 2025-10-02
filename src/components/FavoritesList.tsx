@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Button, Dropdown, DropdownItem, DropdownMenu, Container } from "react-bootstrap";
+import { Dropdown, DropdownMenu } from "react-bootstrap";
 import { useFavorites } from "../context/FavoritesContext";
 import RepoList from "./RepoList";
-import type { RepoProps } from "./RepoItem";
 
 function FavoritesList() {
   const { favorites } = useFavorites();
