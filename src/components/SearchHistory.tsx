@@ -23,7 +23,7 @@ function SearchHistory({ onSelect }: SearchHistoryProps) {
           Search History ({history.length})
         </Dropdown.Toggle>
         <DropdownMenu>
-          {history.filter(username => username && username.trim()).map((username, index) => (
+          {history.filter(username => username && username.trim()).map((username) => (
             <DropdownItem
               key={username}
               onClick={() => {
