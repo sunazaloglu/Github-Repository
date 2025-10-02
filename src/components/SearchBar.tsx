@@ -77,17 +77,17 @@ function SearchBar({ onSearch }: SearchBarProps) {
   };
   return (
     <Form onSubmit={handleSubmit} className="d-flex justify-content-center">
-      <Row className="w-100">
+      <Row className="w-100 g-2">
         <Col>
           <Dropdown show={shopDropDown}>
             <Form.Control
               type="text"
-              placeholder="Enter Github repository..."
+              placeholder="Search GitHub users..."
               autoComplete="off"
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
-            <DropdownMenu className="w-100">
+            <DropdownMenu className="w-100 p-0">
               {suggestions.map((suggestion) => (
                 <DropdownItem
                   key={suggestion}

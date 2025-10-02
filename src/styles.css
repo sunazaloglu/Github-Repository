@@ -3,6 +3,24 @@ body {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  backdrop-filter: saturate(180%) blur(8px);
+  background-color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme="dark"] .app-header {
+  background-color: rgba(16, 16, 20, 0.6);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.app-content {
+  max-width: 820px;
+}
+
 .btn-primary {
   background-color: #6f42c1 !important;
   border-color: #6f42c1 !important;
@@ -30,4 +48,42 @@ a {
 
 a:hover {
   color: #5a32a3 !important;
+}
+
+/* Card elevation and hover */
+.card-elevate {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 1rem !important;
+}
+
+.card-elevate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dropdown menu polish */
+.dropdown-menu {
+  border-radius: 0.75rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+/* Inputs focus */
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+  border-color: #6f42c1;
+}
+
+/* Dark mode link/btn contrast refinements */
+[data-bs-theme="dark"] a {
+  color: #b996ff !important;
+}
+
+[data-bs-theme="dark"] a:hover {
+  color: #d5c0ff !important;
 }

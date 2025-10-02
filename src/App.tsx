@@ -56,12 +56,14 @@ function App() {
 
   return (
     <>
-      <Container className="d-flex flex-column align-items-center mt-5">
-        <h1 className="mb-4">Github Repo Explorer</h1>
-        <div className="mb-3">
+      <div className="app-header py-3">
+        <Container className="d-flex justify-content-between align-items-center">
+          <h1 className="h4 m-0">Github Repo Explorer</h1>
           <ThemeToggle />
-        </div>
-        <div className="w-50">
+        </Container>
+      </div>
+      <Container className="d-flex flex-column align-items-center mt-5 app-content">
+        <div className="w-100">
           <SearchBar onSearch={setUserName} />
           {loading && (
             <div className="d-flex justify-content-center mt-3">
