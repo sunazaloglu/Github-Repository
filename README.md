@@ -1,69 +1,79 @@
-# React + TypeScript + Vite
+# GitHub Repository Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and user-friendly GitHub repository discovery application. Users can search GitHub profiles, view repositories, and add them to favorites.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-  **Smart Search** - GitHub username search and suggestions
+-  **Responsive Design** - Mobile and desktop compatible
+-  **Dark/Light Theme** - Theme switching based on user preference
+-  **Favorites** - Save favorite repositories
+-  **Search History** - View recent searches
+-  **Fast Loading** - Optimized performance with cache system
+-  **Modern UI** - Stylish design with Bootstrap
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 18** - Modern React hooks and context API
+- **TypeScript** - Type safety
+- **React Bootstrap** - UI components
+- **GitHub API** - Repository data
+- **LocalStorage** - Data storage
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+```bash
+# Install dependencies
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start development server
+npm run dev
+
+# Production build
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/          # UI components
+├── context/            # React Contexts
+│   ├── Theme/          # Theme management
+│   ├── Search/         # Search history
+│   └── Favorites/      # Favorite repositories
+├── hooks/              # Custom hooks
+├── types/              # TypeScript type definitions
+├── utils/              # Utility functions
+└── styles.css          # Global styles
+```
+
+## Usage
+
+1. **Search** - Enter GitHub username
+2. **Explore Repositories** - View stars, language, fork counts
+3. **Add to Favorites** - Save your favorite repos
+4. **Change Theme** - Switch between Dark/Light mode
+
+## Feature Details
+
+- **Debounced Search** - API optimization with 500ms delay
+- **Smart Caching** - 5 minutes repository, 2 minutes suggestion cache
+- **Error Handling** - User-friendly error messages
+- **Loading States** - Loading experience with skeleton loader
+
+## Responsive
+
+- **Mobile First** - Mobile-first design
+- **Breakpoints** - 768px, 992px, 1200px
+- **Flexible Grid** - Bootstrap grid system
+
+## Theme System
+
+- **CSS Variables** - Dynamic color changes
+- **Bootstrap Integration** - `data-bs-theme` attribute
+- **Smooth Transitions** - Smooth transitions
+
+---
+
+**Developer:** Su Naz Aloglu
