@@ -57,7 +57,9 @@ function App() {
     <>
       <Container className="d-flex flex-column align-items-center mt-5">
         <h1 className="mb-4">Github Repo Explorer</h1>
-        <ThemeToggle />
+        <div className="mb-3">
+          <ThemeToggle />
+        </div>
         <div className="w-50">
           <SearchBar onSearch={setUserName} />
           {loading && (
