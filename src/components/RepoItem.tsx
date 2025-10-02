@@ -1,5 +1,5 @@
 import { Button } from "react-bootstrap";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../hooks/useFavorites";
 
 export interface RepoProps {
   id: number;

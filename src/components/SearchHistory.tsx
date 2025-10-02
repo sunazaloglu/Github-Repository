@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Dropdown, DropdownItem, DropdownMenu } from "react-bootstrap";
-import { useSearchHistory } from "../context/SearchHistoryContext";
+import { useSearchHistory } from "../hooks/useSearchHistory";
 
 interface SearchHistoryProps {
   onSelect: (username: string) => void;

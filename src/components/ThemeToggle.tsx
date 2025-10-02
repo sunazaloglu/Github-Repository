@@ -1,10 +1,8 @@
-import { useContext } from "react";
-import { ThemeContext } from "../context/ThemeContext";
 import { Button } from "react-bootstrap";
+import { useTheme } from "../hooks/useTheme";
 
 function ThemeToggle() {
-  // bizim bu olusturdugumuz state i  baska bir yerde kullanmamizi sagliyor
-  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { theme, toggleTheme } = useTheme();
   return (
     <Button
       variant={theme === "light" ? "dark" : "light"}

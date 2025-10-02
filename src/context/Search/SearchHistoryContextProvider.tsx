@@ -1,18 +1,6 @@
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-
-interface SearchHistoryContextType {
-  history: string[];
-  addToHistory: (username: string) => void;
-  clearHistory: () => void;
-  removeFromHistory: (username: string) => void;
-}
-
-const SearchHistoryContext = createContext<SearchHistoryContextType>({
-  history: [],
-  addToHistory: () => {},
-  clearHistory: () => {},
-  removeFromHistory: () => {},
-});
+import { useState, useEffect, useCallback, type ReactNode } from "react";
+import type { SearchHistoryContextType } from "../../types/context";
+import { SearchHistoryContext } from "./SearchHistoryContext";
 
 export function SearchHistoryProvider({ children }: { children: ReactNode }) {
   const [history, setHistory] = useState<string[]>([]);
@@ -52,11 +40,16 @@ export function SearchHistoryProvider({ children }: { children: ReactNode }) {
     setHistory(prev => prev.filter(item => item !== username));
   }, []);
 
+  const value: SearchHistoryContextType = {
+    history,
+    addToHistory,
+    clearHistory,
+    removeFromHistory,
+  };
+
   return (
-    <SearchHistoryContext.Provider value={{ history, addToHistory, clearHistory, removeFromHistory }}>
+    <SearchHistoryContext.Provider value={value}>
       {children}
     </SearchHistoryContext.Provider>
   );
 }
-
-export const useSearchHistory = () => useContext(SearchHistoryContext);

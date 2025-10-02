@@ -1,10 +1,4 @@
-import {
-  Alert,
-  Button,
-  ButtonGroup,
-  Container,
-  Spinner,
-} from "react-bootstrap";
+import { Alert, Button, ButtonGroup, Container } from "react-bootstrap";
 import SearchBar from "./components/SearchBar";
 import { useEffect, useRef, useState, useCallback } from "react";
 import type { RepoProps } from "./components/RepoItem";
@@ -14,7 +8,7 @@ import SkeletonLoader from "./components/SkeletonLoader";
 import EmptyState from "./components/EmptyState";
 import SearchHistory from "./components/SearchHistory";
 import FavoritesList from "./components/FavoritesList";
-import { useSearchHistory } from "./context/SearchHistoryContext";
+import { useSearchHistory } from "./hooks/useSearchHistory";
 import { cache } from "./utils/cache";
 
 function App() {
@@ -30,9 +24,9 @@ function App() {
     try {
       setLoading(true);
       setError("");
-      
+
       const cacheKey = `repos-${username}-${pageRef.current}`;
-      
+
       // Check cache first
       const cachedData = cache.get<RepoProps[]>(cacheKey);
       if (cachedData) {
@@ -41,15 +35,15 @@ function App() {
         setLoading(false);
         return;
       }
-      
+
       const response = await fetch(
         `https://api.github.com/users/${username}/repos?page=${pageRef.current}&per_page=6`
       );
       const data = await response.json();
-      
+
       // Cache the data
       cache.set(cacheKey, data);
-      
+
       setRepos(data);
       setHasMore(data.length === 6);
     } catch (error: unknown) {
@@ -100,13 +94,16 @@ function App() {
           <SearchBar onSearch={setUserName} />
           {loading && <SkeletonLoader />}
           {error && (
-            <Alert variant="danger" className="d-flex align-items-center justify-content-between">
+            <Alert
+              variant="danger"
+              className="d-flex align-items-center justify-content-between"
+            >
               <div>
                 <strong>Error:</strong> {error}
               </div>
-              <Button 
-                variant="outline-danger" 
-                size="sm" 
+              <Button
+                variant="outline-danger"
+                size="sm"
                 onClick={fetchRepos}
                 className="ms-3"
               >

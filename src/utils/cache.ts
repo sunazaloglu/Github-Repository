@@ -4,11 +4,17 @@ interface CacheItem<T> {
   expiry: number;
 }
 
+// Cache'de saklanabilecek veri tiplerini tanımla
+type CacheableData = 
+  | Array<{ id: number; name: string; html_url: string; description: string; stargazers_count: number; language: string; updated_at: string; forks_count: number }> // RepoProps[]
+  | string[] // Search suggestions
+  | Record<string, unknown>; // Generic objects
+
 class Cache {
-  private cache = new Map<string, CacheItem<any>>();
+  private cache = new Map<string, CacheItem<CacheableData>>();
   private defaultTTL = 5 * 60 * 1000; // 5 minutes
 
-  set<T>(key: string, data: T, ttl = this.defaultTTL): void {
+  set<T extends CacheableData>(key: string, data: T, ttl = this.defaultTTL): void {
     this.cache.set(key, {
       data,
       timestamp: Date.now(),
@@ -16,7 +22,7 @@ class Cache {
     });
   }
 
-  get<T>(key: string): T | null {
+  get<T extends CacheableData>(key: string): T | null {
     const item = this.cache.get(key);
     
     if (!item) return null;
@@ -26,7 +32,7 @@ class Cache {
       return null;
     }
     
-    return item.data;
+    return item.data as T;
   }
 
   has(key: string): boolean {

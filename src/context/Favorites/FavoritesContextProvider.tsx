@@ -1,21 +1,7 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { RepoProps } from "../components/RepoItem";
-
-interface FavoritesContextType {
-  favorites: RepoProps[];
-  addToFavorites: (repo: RepoProps) => void;
-  removeFromFavorites: (repoId: number) => void;
-  isFavorite: (repoId: number) => boolean;
-  toggleFavorite: (repo: RepoProps) => void;
-}
-
-const FavoritesContext = createContext<FavoritesContextType>({
-  favorites: [],
-  addToFavorites: () => {},
-  removeFromFavorites: () => {},
-  isFavorite: () => false,
-  toggleFavorite: () => {},
-});
+import { useState, useEffect, type ReactNode } from "react";
+import type { RepoProps } from "../../components/RepoItem";
+import type { FavoritesContextType } from "../../types/context";
+import { FavoritesContext } from "./FavoritesContext";
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<RepoProps[]>([]);
@@ -60,11 +46,17 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const value: FavoritesContextType = {
+    favorites,
+    addToFavorites,
+    removeFromFavorites,
+    isFavorite,
+    toggleFavorite,
+  };
+
   return (
-    <FavoritesContext.Provider value={{ favorites, addToFavorites, removeFromFavorites, isFavorite, toggleFavorite }}>
+    <FavoritesContext.Provider value={value}>
       {children}
     </FavoritesContext.Provider>
   );
 }
-
-export const useFavorites = () => useContext(FavoritesContext);
