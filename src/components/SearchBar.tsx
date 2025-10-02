@@ -20,7 +20,6 @@ function SearchBar({ onSearch }: SearchBarProps) {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [shopDropDown, setShowDropDown] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
-  const [selectedIndex, setSelectedIndex] = useState<number>(-1);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -47,7 +46,6 @@ function SearchBar({ onSearch }: SearchBarProps) {
         if (cachedSuggestions) {
           setSuggestions(cachedSuggestions);
           setShowDropDown(cachedSuggestions.length > 0 && isFocused);
-          setSelectedIndex(-1);
           setLoading(false);
           return;
         }
@@ -61,7 +59,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
           const users = data.items.map((user: { login: string }) => user.login);
           setSuggestions(users);
           setShowDropDown(users.length > 0 && isFocused);
-          setSelectedIndex(-1); // Reset selection when new suggestions arrive
+ // Reset selection when new suggestions arrive
           
           // Cache suggestions for 2 minutes
           cache.set(cacheKey, users, 2 * 60 * 1000);
@@ -99,7 +97,6 @@ function SearchBar({ onSearch }: SearchBarProps) {
     setInput(username);
     setSuggestions([]);
     setShowDropDown(false);
-    setSelectedIndex(-1);
     onSearch(username);
     // Close keyboard/focus to prevent dropdown reopening via effect
     if (inputRef.current) {
@@ -107,34 +104,6 @@ function SearchBar({ onSearch }: SearchBarProps) {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!shopDropDown || suggestions.length === 0) return;
-
-    switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        setSelectedIndex(prev => 
-          prev < suggestions.length - 1 ? prev + 1 : 0
-        );
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        setSelectedIndex(prev => 
-          prev > 0 ? prev - 1 : suggestions.length - 1
-        );
-        break;
-      case 'Enter':
-        e.preventDefault();
-        if (selectedIndex >= 0 && selectedIndex < suggestions.length) {
-          handleSelect(suggestions[selectedIndex]);
-        }
-        break;
-      case 'Escape':
-        setShowDropDown(false);
-        setSelectedIndex(-1);
-        break;
-    }
-  };
   return (
     <Form onSubmit={handleSubmit} className="d-flex justify-content-center" noValidate>
       <Row className="w-100 g-2">
@@ -148,16 +117,13 @@ function SearchBar({ onSearch }: SearchBarProps) {
               onChange={(e) => setInput(e.target.value)}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
-              onKeyDown={handleKeyDown}
               ref={inputRef}
             />
             <DropdownMenu className="w-100 p-0">
-              {suggestions.map((suggestion, index) => (
+              {suggestions.map((suggestion) => (
                 <DropdownItem
                   key={suggestion}
                   onClick={() => handleSelect(suggestion)}
-                  active={index === selectedIndex}
-                  className={index === selectedIndex ? 'bg-primary text-white' : ''}
                 >
                   {suggestion}
                 </DropdownItem>
